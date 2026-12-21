@@ -212,8 +212,10 @@ public sealed class ResolveJustWatchLinksTask : IScheduledTask
 
     /// <summary>
     /// Derives and stamps season ids for seasons whose series already has a JustWatch id. A season's
-    /// page is the series fullPath plus "/season-N", so no network call is needed. Specials and
-    /// unnumbered seasons (index &lt; 1) are skipped, as is any season that already has an id.
+    /// page is the series fullPath plus the site's localized season word and number (e.g. "/season-N",
+    /// "/stagione-N", "/Staffel-N"), so no network call is needed. Specials and unnumbered seasons
+    /// (index &lt; 1) are skipped. An existing id is kept unless <see cref="JustWatchUtils.RepairSeasonId"/>
+    /// changes it.
     /// </summary>
     private async Task<int> StampSeasonsAsync(CancellationToken cancellationToken)
     {
@@ -241,6 +243,15 @@ public sealed class ResolveJustWatchLinksTask : IScheduledTask
 
             if (season.TryGetProviderId(JustWatchUtils.ProviderName, out var existing) && !string.IsNullOrEmpty(existing))
             {
+                var repaired = JustWatchUtils.RepairSeasonId(existing);
+                if (!string.IsNullOrEmpty(repaired) && !string.Equals(repaired, existing, StringComparison.Ordinal))
+                {
+                    season.SetProviderId(JustWatchUtils.ProviderName, repaired);
+                    pending.Add(season);
+                    stamped++;
+                    _logger.LogDebug("JustWatch: repaired season {Name} {Old} -> {New}", season.Name, existing, repaired);
+                }
+
                 continue;
             }
 

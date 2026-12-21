@@ -22,7 +22,8 @@ with an optional task to resolve those links automatically.
   in the Jellyfin metadata editor; the value is a JustWatch `fullPath`, e.g.
   `/us/movie/leon-the-professional`.
 - **Deep-link** in each item's external links. Seasons and episodes have no JustWatch page of their
-  own, so they link to the season page built from the parent series id.
+  own, so they link to the season page built from the parent series id, using the season word of
+  that JustWatch site (`season-1`, `stagione-1`, `Staffel-1`, `saison-1`, ...).
 - **Resolve JustWatch links**: an optional, off-by-default scheduled task that fills in the JustWatch
   ID for movies and series that lack one, by searching JustWatch's GraphQL API (matched on TMDB or
   IMDb id, then title and year). It also derives season IDs from each resolved series.

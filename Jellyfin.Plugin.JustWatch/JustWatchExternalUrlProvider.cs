@@ -24,6 +24,12 @@ public class JustWatchExternalUrlProvider : IExternalUrlProvider
         // Use the item's own JustWatch id if present.
         if (item.TryGetProviderId(JustWatchUtils.ProviderName, out var id))
         {
+            // An English "season-N" id 404s on a non-English site.
+            if (item is Season or Episode)
+            {
+                id = JustWatchUtils.RepairSeasonId(id);
+            }
+
             var url = JustWatchUtils.BuildUrl(id);
             if (url is not null)
             {
