@@ -1,7 +1,7 @@
 ---
 name: "JustWatch"
 guid: "f8bb9df9-54fb-48cf-babb-212db1116f48"
-version: "10.11.1.0"
+version: "10.11.2.0"
 targetAbi: "10.11.0.0"
 framework: "net9.0"
 overview: "JustWatch external IDs and deep-links for your library."
@@ -14,4 +14,6 @@ owner: "idisposable"
 artifacts:
 - "Jellyfin.Plugin.JustWatch.dll"
 changelog: >
-  10.11.1.0 - Build for Jellyfin ABI 12.x
+  10.11.2.0 - Season links use each JustWatch site's own season word (stagione-1, Staffel-1,
+  saison-1, ...) instead of always season-1. Run "Resolve JustWatch links" once to fix stored
+  season ids.
