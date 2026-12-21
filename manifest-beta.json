@@ -1,0 +1,29 @@
+[
+    {
+        "guid": "f8bb9df9-54fb-48cf-babb-212db1116f48",
+        "name": "JustWatch",
+        "description": "Adds a JustWatch external ID and a clickable JustWatch deep-link to movies, series, seasons, and episodes.\n",
+        "overview": "JustWatch external IDs and deep-links for your library.",
+        "owner": "idisposable",
+        "category": "Metadata",
+        "imageUrl": "https://raw.githubusercontent.com/IDisposable/jellyfin-plugin-justwatch/main/assets/social.png",
+        "versions": [
+            {
+                "version": "12.0.2.0",
+                "changelog": "10.11.2.0 - Season links use each JustWatch site's own season word (stagione-1, Staffel-1, saison-1, ...) instead of always season-1. Run \"Resolve JustWatch links\" once to fix stored season ids.\n",
+                "targetAbi": "12.0.0.0",
+                "sourceUrl": "https://github.com/IDisposable/jellyfin-plugin-justwatch/releases/download/v10.11.2.0/justwatch_12.0.2.0.zip",
+                "checksum": "2ed19f1b269beebe75677058ec3a0c4a",
+                "timestamp": "2026-12-21T19:34:22Z"
+            },
+            {
+                "version": "10.11.2.0",
+                "changelog": "10.11.2.0 - Season links use each JustWatch site's own season word (stagione-1, Staffel-1, saison-1, ...) instead of always season-1. Run \"Resolve JustWatch links\" once to fix stored season ids.\n",
+                "targetAbi": "10.11.0.0",
+                "sourceUrl": "https://github.com/IDisposable/jellyfin-plugin-justwatch/releases/download/v10.11.2.0/justwatch_10.11.2.0.zip",
+                "checksum": "23ca217f37e9c7bb2749a698810a573a",
+                "timestamp": "2026-12-21T19:34:23Z"
+            }
+        ]
+    }
+]
